@@ -1,0 +1,59 @@
+/* Dark cover slide: the WelcomeArt SVG component paints the background,
+   these rules only make the cover text readable on top of it. */
+.welcome-cover {
+  color: #eef2ff;
+}
+
+.welcome-cover h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 24px rgba(5, 8, 22, 0.65);
+}
+
+.welcome-cover p,
+.welcome-cover div {
+  text-shadow: 0 1px 12px rgba(5, 8, 22, 0.6);
+}
+
+/* Two-column slides: widen the gutter so columns don't stick together
+   (theme-default's default gap is too small for our text/code columns). */
+.slidev-layout.two-columns {
+  column-gap: 3.5rem !important;
+}
+
+.slidev-layout.two-columns pre {
+  max-width: 100%;
+}
+
+/* Dense slides (comparison table, Vite launch, etc.): compact typography
+   so all content fits within the slide height.
+   Note: the `compact` class lands on the .col-left/.col-right wrappers. */
+.compact {
+  font-size: 0.92rem;
+}
+
+.compact h1 {
+  margin-bottom: 0.3em;
+}
+
+.compact p,
+.compact li,
+.compact td,
+.compact th {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.compact td,
+.compact th {
+  padding-top: 0.38rem;
+  padding-bottom: 0.38rem;
+}
+
+.compact pre {
+  font-size: 0.8rem;
+  padding: 0.65rem 0.9rem;
+}
+
+.compact ul {
+  margin-top: 0.5rem;
+}

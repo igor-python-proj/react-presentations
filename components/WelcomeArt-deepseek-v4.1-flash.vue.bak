@@ -1,0 +1,109 @@
+<template>
+  <div class="welcome-art" aria-hidden="true">
+    <svg class="welcome-art__svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="presentation">
+      <defs>
+        <linearGradient id="wa-line" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#22d3ee" />
+          <stop offset="55%" stop-color="#a78bfa" />
+          <stop offset="100%" stop-color="#f472b6" />
+        </linearGradient>
+        <radialGradient id="wa-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+          <stop offset="45%" stop-color="#8b5cf6" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="wa-aura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.5" />
+          <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="wa-dots" width="44" height="44" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.6" fill="#e0f2fe" opacity="0.14" />
+        </pattern>
+        <path id="wa-star" d="M0 -12 Q2 -2 12 0 Q2 2 0 12 Q-2 2 -12 0 Q-2 -2 0 -12Z" />
+        <g id="wa-edges" fill="none">
+          <path d="M640 300 Q500 280 385 175" />
+          <path d="M640 300 Q770 285 900 180" />
+          <path d="M640 300 Q520 400 405 445" />
+          <path d="M640 300 Q760 400 870 450" />
+        </g>
+      </defs>
+
+      <!-- backdrop -->
+      <rect width="1280" height="720" fill="#050816" />
+      <rect width="1280" height="720" fill="url(#wa-dots)" />
+      <circle cx="640" cy="300" r="520" fill="url(#wa-glow)" />
+      <circle cx="1120" cy="640" r="260" fill="#6d28d9" opacity="0.16" />
+      <circle cx="160" cy="110" r="240" fill="#0e7490" opacity="0.16" />
+
+      <!-- faint JSX glyphs -->
+      <text class="wa-glyph" x="60" y="150">{ }</text>
+      <text class="wa-glyph" x="930" y="660">&lt;/&gt;</text>
+      <text class="wa-glyph" x="70" y="640" font-size="76">=&gt;</text>
+
+      <!-- constellation ring + edges -->
+      <circle cx="640" cy="300" r="252" fill="none" stroke="url(#wa-line)" stroke-width="1.2" opacity="0.28" stroke-dasharray="2 14" />
+      <use href="#wa-edges" stroke="url(#wa-line)" stroke-width="2.4" opacity="0.5" />
+      <use href="#wa-edges" class="wa-flow" stroke="#a5f3fc" stroke-width="2.4" />
+
+      <!-- sparkles -->
+      <g fill="#67e8f9">
+        <use href="#wa-star" class="wa-twinkle" transform="translate(235 255) scale(0.85)" />
+        <use href="#wa-star" class="wa-twinkle" transform="translate(1045 145) scale(0.7)" style="animation-delay:1.4s" />
+        <use href="#wa-star" class="wa-twinkle" transform="translate(300 565) scale(0.65)" style="animation-delay:2.2s" fill="#f9a8d4" />
+        <circle cx="1055" cy="570" r="4" opacity="0.8" fill="#c4b5fd" />
+        <circle cx="180" cy="420" r="3.5" opacity="0.8" fill="#fbbf24" />
+      </g>
+
+      <!-- root component -->
+      <circle class="wa-aura" cx="640" cy="300" r="118" fill="url(#wa-aura)" />
+      <rect x="556" y="268" width="168" height="64" rx="32" fill="#0b1226" stroke="url(#wa-line)" stroke-width="2.6" />
+      <text class="wa-label wa-lead" x="640" y="300" font-size="28" fill="#f0f9ff">&lt;App /&gt;</text>
+
+      <!-- child components -->
+      <g class="wa-node">
+        <rect x="316" y="152" width="138" height="46" rx="23" />
+        <text class="wa-label" x="385" y="175" font-size="19" fill="#a5f3fc">&lt;Header /&gt;</text>
+      </g>
+      <g class="wa-node" style="--tone:#c4b5fd">
+        <rect x="842" y="157" width="116" height="46" rx="23" />
+        <text class="wa-label" x="900" y="180" font-size="19" fill="#ddd6fe">&lt;Card /&gt;</text>
+      </g>
+      <g class="wa-node" style="--tone:#f9a8d4">
+        <rect x="347" y="422" width="116" height="46" rx="23" />
+        <text class="wa-label" x="405" y="445" font-size="19" fill="#fbcfe8">&lt;List /&gt;</text>
+      </g>
+      <g class="wa-node" style="--tone:#fcd34d">
+        <rect x="801" y="427" width="138" height="46" rx="23" />
+        <text class="wa-label" x="870" y="450" font-size="19" fill="#fde68a">&lt;Footer /&gt;</text>
+      </g>
+    </svg>
+
+    <div class="welcome-art__caption">Добро пожаловать</div>
+  </div>
+</template>
+
+<style scoped>
+.welcome-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #050816; }
+.welcome-art__svg { display: block; width: 100%; height: 100%; }
+.wa-glyph { fill: #e0f2fe; opacity: 0.08; font: 700 92px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.wa-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 19px; text-anchor: middle; dominant-baseline: central; letter-spacing: 0.02em; }
+.wa-lead { font-size: 28px; }
+.wa-node rect { fill: rgba(11, 18, 38, 0.82); stroke: var(--tone, #22d3ee); stroke-width: 1.8; opacity: 0.95; }
+.wa-flow { stroke-dasharray: 4 26; animation: wa-flow 2.4s linear infinite; }
+.wa-aura { transform-box: fill-box; transform-origin: center; animation: wa-pulse 3.8s ease-in-out infinite; }
+.wa-twinkle { transform-box: fill-box; transform-origin: center; animation: wa-twinkle 3s ease-in-out infinite; }
+.welcome-art__caption {
+  position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%);
+  padding: 10px 26px; border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.55); background: rgba(5, 8, 22, 0.55);
+  backdrop-filter: blur(6px); color: #e0f2fe;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; white-space: nowrap;
+}
+@keyframes wa-flow { to { stroke-dashoffset: -60; } }
+@keyframes wa-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes wa-twinkle { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .wa-flow, .wa-aura, .wa-twinkle { animation: none; }
+}
+</style>

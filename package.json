@@ -1,0 +1,14 @@
+{
+  "name": "react-presentations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --base /lesson-01/",
+    "build": "slidev build --base /lesson-01/",
+    "export": "slidev export --base /lesson-01/"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.5.2",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}
