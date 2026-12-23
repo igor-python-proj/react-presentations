@@ -6,10 +6,12 @@
     "dev": "npm run dev:lesson-01",
     "build": "npm run build:lesson-01",
     "dev:lesson-01": "slidev lesson-01.md --base /lesson-01/",
-    "build:lesson-01": "slidev build lesson-01.md --base /lesson-01/",
+    "build:lesson-01": "slidev build lesson-01.md --base /lesson-01/ -o dist/lesson-01",
     "export:lesson-01": "slidev export lesson-01.md --base /lesson-01/",
     "dev:lesson-02": "slidev lesson-02.md --base /lesson-02/",
-    "build:lesson-02": "slidev build lesson-02.md --base /lesson-02/",
+    "build:lesson-02": "slidev build lesson-02.md --base /lesson-02/ -o dist/lesson-02",
+    "build:all": "npm run build:lesson-01 && npm run build:lesson-02",
+    "serve": "node tools/serve.mjs",
     "export:lesson-02": "slidev export lesson-02.md --base /lesson-02/"
   },
   "devDependencies": {
