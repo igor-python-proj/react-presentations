@@ -1,6 +1,7 @@
 ---
 theme: default
 title: Введение в React — JSX, отличие от обычных страниц с JS и запуск через Vite
+favicon: /favicon.svg
 info: |
   ## Введение в React
 

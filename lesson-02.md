@@ -1,6 +1,7 @@
 ---
 theme: default
 title: Компоненты и Props — урок 2 месяца 4
+favicon: /favicon.svg
 info: |
   ## Компоненты и Props
 
