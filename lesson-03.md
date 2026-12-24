@@ -57,7 +57,7 @@ class: compact
 
 # Вспомним урок 2
 
-В прошлый раз вызовы карточек были написаны вручную:
+Карточка `ProfileCard` уже есть с урока 2 (props и деструктуризация). В прошлый раз вызовы карточек были написаны вручную:
 
 <ZoomCode>
 
@@ -113,7 +113,7 @@ export const students = [
 - `online` — новое поле: в сети человек или нет. Оно понадобится для условия.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 1 — создаём `src/data/students.js` с четырьмя объектами.
+В VS Code: шаг 1 — создаём <code>src/data/students.js</code> с четырьмя объектами.
 </div>
 
 ---
@@ -137,48 +137,48 @@ const names = students.map(student => student.name)
 
 ::right::
 
-### В React то же самое, но возвращается JSX
+### В React `map` возвращает JSX
 
 <ZoomCode>
 
 ```tsx
 students.map(student => (
-  <ProfileCard name={student.name} />
+  <ProfileCard
+    name={student.name}
+    group={student.group}
+    level={student.level}
+  />
 ))
 ```
 
 </ZoomCode>
 
-- Результат `map` — массив элементов.
-- React умеет рендерить массив элементов как есть.
-- Значит: один `map` — и карточек ровно столько, сколько объектов в массиве.
-
-<div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 2 — заменяем три вызова в `App.jsx` одним `map`.
-</div>
+- Стрелка `=>` без фигурных скобок возвращает результат сразу (неявно). Круглые скобки `( )` — чтобы перенести JSX на несколько строк.
+- Результат `map` — массив элементов; React выводит его как есть.
+- Один `map` — и карточек ровно столько, сколько объектов в массиве.
 
 ---
 layout: two-cols
 class: compact
 ---
 
-# Первый map в App.jsx
+# Шаг 2: первый `map` без `key`
 
-Импортируем данные и проходим по ним. Props пока передаём явно, как в уроке 2:
+Фрагмент `App.jsx`: импортируем данные и заменяем три вызова одним `map`.
 
 <ZoomCode>
 
 ```tsx
 import { students } from './data/students.js'
 
+// ... Header и Footer — как в уроке 2 ...
+
 <main>
   {students.map(student => (
     <ProfileCard
-      key={student.id}
       name={student.name}
       group={student.group}
       level={student.level}
-      online={student.online}
     />
   ))}
 </main>
@@ -188,15 +188,15 @@ import { students } from './data/students.js'
 
 ::right::
 
-### Что важно в записи
+### После сохранения
 
-- `student` — текущий объект массива, имя переменной любое.
-- Каждая карточка получает props из полей этого объекта.
-- `key={student.id}` — метка элемента, о ней следующий слайд.
-- Добавить студента теперь = добавить объект в `students.js`.
+- На экране — четыре карточки из `students.js`.
+- Открой консоль браузера: **F12** (или правая кнопка → «Просмотреть код») → вкладка **Console**.
+- Там предупреждение: `Each child in a list should have a unique "key" prop.`
+- Это ожидаемо: `key` ещё не добавлен — исправим на шаге 3.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 3 — проверяем, что на экране четыре карточки.
+В VS Code: шаг 2 — замени три вызова в <code>App.jsx</code> на <code>map</code>, сохрани и загляни в консоль.
 </div>
 
 ---
@@ -204,9 +204,9 @@ layout: two-cols
 class: compact
 ---
 
-# Зачем нужен key
+# Шаг 3: зачем нужен `key`
 
-`key` — метка, по которой React понимает, какой элемент списка какой. Без метки React ругается в консоль:
+`key` — метка, по которой React отличает один элемент списка от другого при обновлениях. Без неё React пишет в консоль:
 
 ```text
 Warning: Each child in a list should have a unique "key" prop.
@@ -214,24 +214,29 @@ Warning: Each child in a list should have a unique "key" prop.
 
 ::right::
 
-### Правила key
+### Добавляем метку
 
 <ZoomCode>
 
 ```tsx
-students.map(student => (
-  <ProfileCard key={student.id} {...student} />
-))
+{students.map(student => (
+  <ProfileCard
+    key={student.id}
+    name={student.name}
+    group={student.group}
+    level={student.level}
+  />
+))}
 ```
 
 </ZoomCode>
 
-- `key` ставится **элементу, который возвращает `map`** — у нас это `ProfileCard`.
-- Метка должна быть уникальной внутри списка.
-- Удобнее всего брать стабильное поле данных — наш `id`.
+- `key` ставится элементу, который возвращает `map`, — здесь `ProfileCard`.
+- Метка уникальна внутри списка и стабильна: берём `id` из данных (1, 2, 3, 4).
+- `key` не попадает в `props`: это служебный атрибут React, а не данные карточки.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 4 — добавлен `key`, предупреждение в консоли исчезло.
+В VS Code: шаг 3 — добавь <code>key={student.id}</code>, сохрани: предупреждение в консоли исчезло.
 </div>
 
 ---
@@ -241,17 +246,22 @@ class: compact
 
 # Частые ошибки с key
 
-- **Номер по порядку (`index`)** — работает, но метка меняется при перестановке списка. `id` из данных надёжнее.
-- **Случайное число** (`Math.random()`) — новая метка при каждом рендере, React не узнает элементы.
+- **Индекс вместо id:** `index` — второй аргумент `map` (позиция 0, 1, 2…). После перестановки студентов под той же позицией окажется другой — связь сломается. Стабильный `id` из данных надёжнее.
+- **Случайное число (`Math.random()`):** новая метка при каждом рендере — React не узнаёт элементы.
 - **Одинаковые `key`** у двух карточек — React не сможет их различить.
-- **`key` не является props:** внутри компонента `props.key` не существует. `key` — только метка для React в месте вызова.
+- **`key` не является props:** внутри карточки `props.key` не существует. `key` — только метка для React в месте вызова.
 
 <ZoomCode>
 
 ```tsx
-// плохо: метка зависит от позиции в списке
+// плохо: метка — позиция, а не студент
 students.map((student, index) => (
-  <ProfileCard key={index} {...student} />
+  <ProfileCard
+    key={index}
+    name={student.name}
+    group={student.group}
+    level={student.level}
+  />
 ))
 ```
 
@@ -278,13 +288,12 @@ class: compact
 <ZoomCode>
 
 ```tsx
-// явно — как было
+// явно — как на шаге 3
 <ProfileCard
   key={student.id}
   name={student.name}
   group={student.group}
   level={student.level}
-  online={student.online}
 />
 
 // коротко — через spread
@@ -298,11 +307,11 @@ class: compact
 ### Как это работает
 
 - `{...student}` = «передай каждое поле объекта как отдельный props».
-- `key` пишется отдельно и рядом со spread не теряется.
-- Лишнее поле `id` прилетает в props тоже — карточка берёт только нужные поля при деструктуризации, лишнее игнорируется.
+- `key` пишется отдельно: это служебный атрибут, в `props` он не попадает.
+- Лишнее поле `id` тоже уходит в props — но `ProfileCard` берёт только нужные поля при деструктуризации, остальное игнорирует.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 5 — заменяем явную передачу на `{...student}`, результат тот же.
+В VS Code: шаг 4 — заменяем явную передачу на <code>{...student}</code>, результат на экране тот же.
 </div>
 
 ---
@@ -317,13 +326,17 @@ class: compact
 <ZoomCode>
 
 ```tsx
-export function ProfileCard({ name, group, level, online }) {
+export function ProfileCard({
+  name, group, level, online,
+}) {
   return (
     <article>
       <h2>{name}</h2>
       <p>Группа: {group}</p>
       <p>Уровень: {level}</p>
-      {online ? <span>в сети</span> : <span>не в сети</span>}
+      {online
+        ? <span>в сети</span>
+        : <span>не в сети</span>}
     </article>
   )
 }
@@ -338,10 +351,11 @@ export function ProfileCard({ name, group, level, online }) {
 - `online ? … : …` — обычный тернарник из JavaScript.
 - Условие `true` — показывается первая разметка, иначе вторая.
 - Условие живёт внутри фигурных скобок `{ }` — это снова выражение из урока 1.
+- Благодаря spread (шаг 4) `online` уже передаётся из `App.jsx` — добавляем его только в деструктуризацию.
 - Поменял `online` в данных — карточка изменилась сама.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 6 — добавляем `online` в деструктуризацию и тернарник.
+В VS Code: шаг 5 — добавляем <code>online</code> в деструктуризацию и тернарник в <code>ProfileCard.jsx</code>.
 </div>
 
 ---
@@ -370,12 +384,12 @@ class: compact
 
 ### Как это работает
 
-- `students.length === 0 && <p>…</p>` читается как «если длина равна нулю — показать сообщение».
-- Условие `false` — ничего не показывается, пустота.
+- `students.length` — количество элементов массива; `students.length === 0` — «список пуст».
+- `условие && разметка` — логическое «и»: если условие `true`, покажется разметка; если `false` — ничего.
 - Попробуй временно оставить в `students.js` пустой массив `[]` и сохрани файл — увидишь сообщение.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 7 — добавляем сообщение для пустого списка.
+В VS Code: шаг 6 — добавляем сообщение для пустого списка в <code>App.jsx</code>.
 </div>
 
 ---
@@ -388,22 +402,23 @@ class: compact
 Сквозной пример по шагам — каждый шаг соответствует слайдам выше:
 
 1. Создаём `src/data/students.js`: четыре объекта с `id`, `name`, `group`, `level`, `online`.
-2. В `App.jsx` импортируем `students` и заменяем ручные вызовы одним `map`.
-3. Передаём props явно и добавляем `key={student.id}`.
-4. Заменяем явную передачу на `{...student}`.
-5. В `ProfileCard` добавляем `online` и тернарник «в сети / не в сети».
+2. В `App.jsx` импортируем `students` и заменяем ручные вызовы одним `map` с явными props — пока без `key` (в консоли появится предупреждение).
+3. Добавляем `key={student.id}` на `ProfileCard` в `map` — предупреждение исчезает.
+4. Заменяем явную передачу props на `{...student}`.
+5. В `ProfileCard.jsx` добавляем `online` в деструктуризацию и тернарник «в сети / не в сети».
 6. В `App.jsx` добавляем сообщение для пустого списка через `&&`.
 
 ::right::
 
 ### После каждого шага
 
-- Сохраняем файл, смотрим браузер и консоль.
+- Сохраняем файл и смотрим браузер; на шагах 2–3 — ещё и консоль (F12 → Console).
 - Пропала карточка — проверяем `map` и `key`.
 - Появилось предупреждение про `key` — метка не на своём элементе.
+- Фрагменты кода на слайдах — части `App.jsx`; полный файл — на следующем слайде.
 
 <div class="mt-4 text-sm opacity-70">
-Итоговый вид файлов — на следующем слайде.
+Итоговый вид обоих файлов — на следующих двух слайдах.
 </div>
 
 ---
@@ -415,14 +430,14 @@ class: compact
 
 ```text
 src/
-  App.jsx                  ← Header, Footer,
-                             map по студентам
-  main.jsx
+  main.jsx             ← из урока 1
+  App.jsx              ← Header, Footer, map
   index.css
   data/
-    students.js            ← массив объектов
+    students.js        ← массив объектов
   components/
-    ProfileCard.jsx        ← карточка + бейдж online
+    ProfileCard.jsx    ← карточка + online
+  App.css, assets/     ← из шаблона Vite
 ```
 
 ::right::
@@ -435,10 +450,7 @@ src/
 import { students } from './data/students.js'
 import { ProfileCard } from './components/ProfileCard.jsx'
 
-function Header() {
-  return <h1>Каталог студентов</h1>
-}
-
+function Header() { return <h1>Каталог студентов</h1> }
 function Footer() {
   return <footer>Урок 3 · Списки и условия</footer>
 }
@@ -457,6 +469,8 @@ function App() {
     </div>
   )
 }
+
+export default App
 ```
 
 </ZoomCode>
@@ -466,13 +480,52 @@ layout: two-cols
 class: compact
 ---
 
+# Сверь файлы: `ProfileCard.jsx`
+
+Финальный вид компонента после шага 5:
+
+<ZoomCode>
+
+```tsx
+export function ProfileCard({
+  name, group, level, online,
+}) {
+  return (
+    <article>
+      <h2>{name}</h2>
+      <p>Группа: {group}</p>
+      <p>Уровень: {level}</p>
+      {online
+        ? <span>в сети</span>
+        : <span>не в сети</span>}
+    </article>
+  )
+}
+```
+
+</ZoomCode>
+
+::right::
+
+### Проверь в проекте
+
+- `export function` на месте — импорт в `App.jsx` находит компонент.
+- В `App.jsx` в конце есть `export default App`.
+- В `map` стоит `key={student.id}` и spread `{...student}`.
+- В деструктуризации есть `online`: благодаря spread он уже приходит из `App.jsx`.
+- В `App.jsx` есть строка с `&&` для пустого списка.
+
+---
+layout: two-cols
+class: compact
+---
+
 # Частые ошибки со списками
 
 - **Нет `key`** — предупреждение в консоли и путаница при обновлениях списка.
-- **`key` внутри компонента читают как props** — `props.key` не существует, `key` не передаётся в компонент.
-- **Нет возврата из стрелки:** `student => { <ProfileCard /> }` возвращает `undefined`. Либо круглые скобки вокруг JSX, либо явный `return` внутри фигурных скобок.
-- **JSX без круглых скобок:** стрелка с переносом строки и без `return` вернёт `undefined` — оборачиваем JSX в `( )`.
-- **Условие в тернарнике наоборот:** проверяем, что ветка за `?` — это случай `true`.
+- **`key` читают внутри компонента** — `props.key` не существует: `key` — служебная метка только для React.
+- **Стрелка с фигурными скобками без `return`:** `student => { <ProfileCard /> }` вернёт `undefined` — нужен `return` или запись `student => ( <ProfileCard /> )`.
+- **Условие в тернарнике наоборот:** ветка после `?` показывается при `true`, после `:` — при `false`.
 
 ::right::
 
@@ -492,7 +545,7 @@ layout: center
 ### Попробуй сам в своём проекте
 
 1. Добавь пятого студента — только новой строкой-объектом в `students.js`, компоненты не трогая.
-2. Поменяй `online` у одного студента с `true` на `false` — бейдж на карточке сменился?
+2. Поменяй `online` у одного студента с `true` на `false` — подпись на карточке сменилась?
 3. Временно сделай массив пустым (`[]`) — появилось сообщение «Студентов пока нет»? Верни данные обратно.
 
 <div class="mt-6 p-4 rounded-xl" style="background:rgba(6,182,212,.12)">
@@ -512,6 +565,7 @@ class: compact
 - **`key`** — стабильная метка (`id`), не является props.
 - **Spread** — `{...student}` как короткий способ передачи props.
 - **Условия:** тернарник `? :` для выбора разметки, `&&` — «только если».
+- **Консоль браузера** — F12 → Console: туда React пишет предупреждения.
 
 ::right::
 
@@ -527,8 +581,9 @@ class: compact
 ```
 
 <div class="mt-4 p-4 rounded-xl" style="background:rgba(167,139,250,.14)">
-Впереди в этом месяце: state и события —
-поиск по студентам прямо на этом каталоге.
+Данные пока меняются только правкой файла и сохранением (HMR).
+Дальше в месяце: state и события — каталог станет интерактивным;
+формы, API, Router.
 </div>
 
 <div class="mt-4 text-sm opacity-70">

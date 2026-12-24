@@ -35,11 +35,12 @@ layout: two-cols
 
 # Что разберём
 
-1. **Компонент** — функция, возвращающая JSX.
-2. **Файл компонента** — выносим карточку из `App.jsx` в `components/`.
-3. **Структура интерфейса** — собираем страницу из `Header`, карточек и `Footer`.
-4. **Переиспользование** — один компонент вызывается несколько раз.
-5. **Props** — данные, которые компонент получает при вызове.
+1. **Старт** — заменяем стартовый шаблон Vite на карточку студента.
+2. **Компонент** — функция, возвращающая JSX.
+3. **Файл компонента** — выносим карточку из `App.jsx` в `components/`.
+4. **Структура интерфейса** — собираем страницу из `Header`, карточек и `Footer`.
+5. **Переиспользование** — один компонент вызывается несколько раз.
+6. **Props** — данные, которые компонент получает при вызове.
 
 ::right::
 
@@ -55,9 +56,9 @@ layout: two-cols
 class: compact
 ---
 
-# Вспомним урок 1
+# Старт: проект каталога
 
-В `App.jsx` карточка была написана прямо внутри компонента — данные лежали рядом:
+После урока 1 в проекте — стартовый шаблон Vite: логотипы, кнопка и стили. Для каталога он не нужен: полностью заменяем `src/App.jsx`.
 
 <ZoomCode>
 
@@ -73,21 +74,27 @@ function App() {
     </article>
   )
 }
+
+export default App
 ```
 
 </ZoomCode>
 
 ::right::
 
-### Что здесь неудобно
+### Что здесь
 
-- Нужны три студента? Копируем блок разметки три раза.
-- Поменять имя — лезем внутрь разметки `App`.
-- Карточка и страница смешаны в одном компоненте.
+- Карточка пока одна и написана прямо внутри `App`.
+- Данные лежат рядом с разметкой — в том же файле.
+- `export default App` нужен `main.jsx` — он забирает `App` именно по умолчанию (урок 1).
 
 <div class="mt-4 p-4 rounded-xl" style="background:rgba(6,182,212,.12)">
-Этот урок: карточка станет отдельным компонентом,
-а данные будут приходить снаружи.
+Нужны три студента? Пока копируем блок три раза.
+Поменять имя — лезем внутрь разметки <code>App</code>.
+</div>
+
+<div class="mt-4 text-sm opacity-70">
+В VS Code: шаг 0 — открой <code>src/App.jsx</code>, удали стартовый шаблон целиком и вставь код слева.
 </div>
 
 ---
@@ -117,6 +124,8 @@ function ProfileCard() {
 function App() {
   return <ProfileCard />
 }
+
+export default App
 ```
 
 </ZoomCode>
@@ -131,7 +140,7 @@ function App() {
 - Пока компонент сам знает свои данные.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 1 — создаём `ProfileCard` прямо в `App.jsx`.
+В VS Code: шаг 1 — выносим карточку в <code>ProfileCard</code> прямо в <code>App.jsx</code>.
 </div>
 
 ---
@@ -141,7 +150,7 @@ class: compact
 
 # Выносим компонент в свой файл
 
-Компонент, который дальше будем переиспользовать, живёт в отдельном файле. `export` — «отдаю наружу», `import` — «забираю» (в `main.jsx` это уже встречалось).
+Компонент, который будем переиспользовать, живёт в отдельном файле. `export` отдаёт наружу, `import` забирает в другом файле.
 
 `src/components/ProfileCard.jsx`:
 
@@ -175,16 +184,51 @@ import { ProfileCard } from './components/ProfileCard.jsx'
 function App() {
   return <ProfileCard />
 }
+
+export default App
 ```
 
 </ZoomCode>
 
-- Файл компонента можно открывать и читать отдельно.
+- `export function` + `import { ProfileCard }` — экспорт и импорт **по имени** (с фигурными скобками).
+- Другой вид — **по умолчанию**: `export default App` и `import App from './App.jsx'`.
 - `App.jsx` больше не знает, как карточка устроена внутри.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 2 — файл `ProfileCard.jsx` + импорт в `App.jsx`.
+В VS Code: шаг 2 — создай <code>src/components/ProfileCard.jsx</code> и импортируй <code>ProfileCard</code> в <code>App.jsx</code>.
 </div>
+
+---
+layout: two-cols
+class: compact
+---
+
+# `export` и `import`: два вида
+
+`export` отдаёт значение из файла, `import` забирает его в другом файле.
+
+<ZoomCode>
+
+```tsx
+// по имени — фигурные скобки
+export function ProfileCard() { /* ... */ }
+import { ProfileCard } from './components/ProfileCard.jsx'
+
+// по умолчанию — без скобок
+export default App
+import App from './App.jsx'
+```
+
+</ZoomCode>
+
+::right::
+
+### Чем отличаются
+
+- **По имени:** в одном файле может быть сколько угодно; при импорте имя должно совпадать, фигурные скобки обязательны.
+- **По умолчанию:** один на файл; при импорте имя можно придумать своё, скобки не нужны.
+- В `main.jsx` оба вида рядом: `App` — по умолчанию, `StrictMode` — по имени.
+- У нас: `ProfileCard` (файл `components/ProfileCard.jsx`) — по имени, `App` — по умолчанию.
 
 ---
 layout: two-cols
@@ -193,17 +237,14 @@ class: compact
 
 # Структура интерфейса
 
-Страница — это композиция компонентов. `App` собирает шапку, основную часть и подвал:
+Страница — это композиция компонентов. Соберём в `App.jsx` шапку, основную часть и подвал:
 
 <ZoomCode>
 
 ```tsx
 import { ProfileCard } from './components/ProfileCard.jsx'
 
-function Header() {
-  return <h1>Каталог студентов</h1>
-}
-
+function Header() { return <h1>Каталог студентов</h1> }
 function Footer() {
   return <footer>Урок 2 · Компоненты и Props</footer>
 }
@@ -219,6 +260,8 @@ function App() {
     </div>
   )
 }
+
+export default App
 ```
 
 </ZoomCode>
@@ -233,7 +276,7 @@ function App() {
 - Дерево на экране повторяет дерево компонентов.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 3 — добавляем `Header`, `main` и `Footer` в `App.jsx`.
+В VS Code: шаг 3 — добавляем <code>Header</code>, <code>main</code> и <code>Footer</code> в <code>App.jsx</code>.
 </div>
 
 ---
@@ -243,7 +286,7 @@ class: compact
 
 # Переиспользование: вызов × 3
 
-Вызовем карточку три раза — и получим три карточки. Только данные внутри пока одни и те же:
+Зовём карточку три раза — получаем три карточки. Только данные внутри пока одни и те же (фрагмент `App.jsx`):
 
 <ZoomCode>
 
@@ -265,6 +308,10 @@ class: compact
 Айгерим · FE-11 · уровень 3
 ```
 
+<div class="mt-3 text-sm opacity-70">
+В VS Code: шаг 4 — зовём <code>ProfileCard</code> три раза и сохраняем файл.
+</div>
+
 ::right::
 
 ### Вопрос
@@ -285,7 +332,7 @@ class: compact
 
 # Props — данные при вызове
 
-**Props** — обычный объект с данными, который компонент получает при вызове. У функции из месяца 2 были параметры — у компонента их роль играют props.
+**Props** — один объект со всеми данными, которые компонент получил при вызове. React собирает атрибуты из тега `<ProfileCard … />` в этот объект и передаёт его параметром `props`.
 
 <ZoomCode>
 
@@ -312,7 +359,7 @@ function ProfileCard(props) {
 - Имя поля придумываем мы: важно, чтобы оно совпадало при передаче и при чтении.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 4 — компонент принимает `props` вместо локального `user`.
+В VS Code: шаг 5 (1 из 2) — <code>ProfileCard</code> принимает <code>props</code> вместо локального <code>user</code>. Сохраним один раз после второго слайда.
 </div>
 
 ---
@@ -322,7 +369,7 @@ class: compact
 
 # Передаём данные при вызове
 
-Данные перечисляются прямо в теге вызова. Три вызова — три разных набора props:
+Данные перечисляются прямо в теге вызова. Три вызова — три разных набора props (фрагмент `App.jsx`):
 
 <ZoomCode>
 
@@ -343,7 +390,7 @@ class: compact
 - На экране оба варианта выглядят одинаково, но внутри это разные типы данных.
 
 <div class="mt-4 text-sm opacity-70">
-В VS Code: шаг 5 — три вызова с разными props в `App.jsx`.
+В VS Code: шаг 5 (2 из 2) — три вызова с разными props в <code>App.jsx</code>. Сохрани файл — на экране три разных студента.
 </div>
 
 ---
@@ -384,6 +431,10 @@ export function ProfileCard(props) {
 Данные снаружи — ответственность места вызова.
 </div>
 
+<div class="mt-4 text-sm opacity-70">
+В VS Code: шаг 5 — сверь свой <code>ProfileCard.jsx</code> с этим листингом: файл должен выглядеть так.
+</div>
+
 ---
 layout: two-cols
 class: compact
@@ -397,12 +448,12 @@ class: compact
 
 ```tsx
 // было
-function ProfileCard(props) {
+export function ProfileCard(props) {
   return <h2>{props.name}</h2>
 }
 
 // стало
-function ProfileCard({ name, group, level }) {
+export function ProfileCard({ name, group, level }) {
   return (
     <article>
       <h2>{name}</h2>
@@ -419,7 +470,7 @@ function ProfileCard({ name, group, level }) {
 
 ### Как это понять
 
-- `{ name, group, level }` в параметрах — «возьми из объекта props поля с такими именами».
+- `{ name, group, level }` в параметрах — «возьми из объекта `props` поля с такими именами». Это сокращение для `const { name, group, level } = props`.
 - Дальше поля используются без `props.`: просто `{name}`.
 - Это та же самая передача данных, только запись короче.
 - Деструктуризацию встретим ещё не раз — пока достаточно узнать приём.
@@ -437,11 +488,12 @@ class: compact
 
 Повторяем сквозной пример по шагам — каждый шаг соответствует слайдам выше:
 
-1. В проекте с урока 1 создаём `ProfileCard` в `App.jsx`.
-2. Выносим карточку в `src/components/ProfileCard.jsx`, добавляем `export` и импорт.
-3. В `App.jsx` добавляем `Header`, `main` и `Footer`.
+0. Полностью заменяем `src/App.jsx`: вместо стартового шаблона — карточка студента прямо в `App` (с `export default App`).
+1. Выделяем карточку в функцию `ProfileCard` в том же `App.jsx`.
+2. Выносим `ProfileCard` в `src/components/ProfileCard.jsx` (`export function` + импорт в `App.jsx`).
+3. Добавляем `Header`, `main` и `Footer`.
 4. Вызываем `ProfileCard` три раза.
-5. Компонент начинает принимать `props`, вызовы получают разные данные.
+5. Компонент принимает `props`, вызовы получают разные данные — одним шагом, сохраняем один раз.
 6. Переходим на деструктуризацию в параметрах.
 
 ::right::
@@ -451,9 +503,10 @@ class: compact
 - Сохраняем файл — страница обновляется сама (HMR с урока 1).
 - Смотрим результат в браузере, а не только код.
 - Что-то сломалось — смотрим, на каком шаге изменилось поведение.
+- Проверь `export default App` и фигурные скобки в `import { ProfileCard }`.
 
 <div class="mt-4 text-sm opacity-70">
-Итоговый вид приложения — на следующем слайде.
+Итоговый вид файлов — на следующих двух слайдах.
 </div>
 
 ---
@@ -465,12 +518,13 @@ class: compact
 
 ```text
 src/
-  App.jsx                  ← Header, Footer,
-                             вызовы ProfileCard
-  main.jsx
+  main.jsx              ← из урока 1
+  App.jsx               ← Header, Footer,
+                            вызовы ProfileCard
   index.css
   components/
-    ProfileCard.jsx        ← одна карточка студента
+    ProfileCard.jsx     ← одна карточка студента
+  App.css, assets/      ← из шаблона Vite
 ```
 
 ::right::
@@ -482,10 +536,7 @@ src/
 ```tsx
 import { ProfileCard } from './components/ProfileCard.jsx'
 
-function Header() {
-  return <h1>Каталог студентов</h1>
-}
-
+function Header() { return <h1>Каталог студентов</h1> }
 function Footer() {
   return <footer>Урок 2 · Компоненты и Props</footer>
 }
@@ -503,6 +554,8 @@ function App() {
     </div>
   )
 }
+
+export default App
 ```
 
 </ZoomCode>
@@ -512,13 +565,49 @@ layout: two-cols
 class: compact
 ---
 
+# Сверь файлы: `ProfileCard.jsx`
+
+Финальный вид второго файла после шага 6:
+
+<ZoomCode>
+
+```tsx
+export function ProfileCard({ name, group, level }) {
+  return (
+    <article>
+      <h2>{name}</h2>
+      <p>Группа: {group}</p>
+      <p>Уровень: {level}</p>
+    </article>
+  )
+}
+```
+
+</ZoomCode>
+
+::right::
+
+### Проверь в проекте
+
+- `export function` на месте — иначе импорт в `App.jsx` не найдёт компонент.
+- `export default App` в конце `App.jsx` — иначе не запустится `main.jsx`.
+- Имена props в вызове и в деструктуризации совпадают: `name`, `group`, `level`.
+- Число — в фигурных скобках (`level={3}`), строка — в кавычках.
+- В `App.jsx` три вызова `ProfileCard` с разными данными.
+
+---
+layout: two-cols
+class: compact
+---
+
 # Частые ошибки с компонентами и props
 
 - **Строчная буква:** `<profileCard />` React воспримет как обычный HTML-тег, а не компонент. Компоненты — с большой буквы.
-- **Пропс не передали:** забыли `level={3}` — в карточке окажется пусто (`undefined`). Сверяем имя пропса с обоих сторон.
+- **Пропс не передали:** забыли `level={3}` — в карточке окажется `undefined`. Сверяем имя пропса с обеих сторон.
 - **Число строкой:** `level="3"` — это строка. На экране не видно, внутри тип другой. Числа — в фигурных скобках.
 - **Забыли `export`:** в файле компонента нет `export function` — импорт в `App.jsx` упадёт с ошибкой.
-- **Прописные имена:** пропсы чувствительны к регистру. `Name` и `name` — разные поля.
+- **Забыли `export default App`:** `main.jsx` импортирует `App` по умолчанию — приложение не запустится.
+- **Регистр имён props:** `Name` и `name` — разные поля; имена должны совпадать при передаче и чтении.
 
 ::right::
 
@@ -556,8 +645,9 @@ class: compact
 - **Компонент** — функция, возвращающая JSX; имя с большой буквы.
 - **Структура интерфейса** — `App` собирает страницу из компонентов.
 - **Переиспользование** — один компонент вызывается сколько угодно раз.
-- **Props** — данные при вызове: строка в кавычках, число в `{ }`.
+- **Props** — один объект с данными при вызове: строка в кавычках, число в `{ }`.
 - **Деструктуризация** — короткий способ достать поля из `props`.
+- **`export` / `import`** — по имени (в `{ }`) и по умолчанию (без скобок): `ProfileCard` и `App`.
 
 ::right::
 
