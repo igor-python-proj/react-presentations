@@ -115,7 +115,7 @@ list.innerHTML = names.map(n => `<li>${n}</li>`).join('')
 </ZoomCode>
 
 <div class="mt-4 text-sm opacity-70">
-`map` — пройти по массиву и собрать новый список.<br/>
+<code>map</code> — пройти по массиву и собрать новый список.<br/>
 *если в данных окажется текст с тегами — он выполнится как разметка
 </div>
 
@@ -161,7 +161,7 @@ function App() {
 </ZoomCode>
 
 <div class="mt-4 text-sm opacity-70">
-Поменялись данные `user` — компонент описывает уже другой экран. DOM вручную при этом править не нужно.
+Поменялись данные <code>user</code> — компонент описывает уже другой экран. DOM вручную при этом править не нужно.
 </div>
 
 ---
@@ -479,9 +479,9 @@ npm -v
 ```
 
 <div class="p-4 rounded-xl" style="background:rgba(251,191,36,.16)">
-<b>Шаг 0 — если `node -v` не работает:</b> скачай Node.js LTS (версия с долгой поддержкой) с
+<b>Шаг 0 — если <code>node -v</code> не работает:</b> скачай Node.js LTS (версия с долгой поддержкой) с
 <b>nodejs.org</b> и установи как обычную программу. Node — JavaScript вне браузера;
-<b>npm</b> — менеджер пакетов по списку из `package.json`.
+<b>npm</b> — менеджер пакетов по списку из <code>package.json</code>.
 Vite отдельно не нужен — его поставит команда ниже.
 </div>
 
@@ -506,7 +506,7 @@ npm run dev                                          # запустить dev-с
 - `npm run dev` — поднять сервер, обычно на `http://localhost:5173`.
 
 <div class="mt-6 p-4 rounded-xl" style="background:rgba(52,211,153,.14)">
-После `npm run dev` открой localhost:5173 в браузере —
+После <code>npm run dev</code> открой localhost:5173 в браузере —
 там уже работает стартовый React-проект.
 </div>
 
