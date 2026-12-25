@@ -9,7 +9,7 @@ info: |
   элементы списка получают key, а интерфейс меняется по условию
   (условный рендеринг). Сквозной пример месяца: каталог студентов.
 
-  Материал сверен с документацией React 19.3 (react.dev).
+  Материал сверен с актуальной документацией React (react.dev).
 transition: slide-left
 layout: cover
 class: welcome-cover
@@ -26,7 +26,7 @@ layout: cover
 **Урок 3 месяца 4 · сквозной проект: каталог студентов**
 
 <div class="text-lg opacity-70 mt-4">
-Продолжаем приложение с уроков 1–2 — React 19.3 · Vite 8
+Продолжаем приложение с уроков 1–2 — React · Vite
 </div>
 
 ---
@@ -582,10 +582,8 @@ class: compact
 
 <div class="mt-4 p-4 rounded-xl" style="background:rgba(167,139,250,.14)">
 Данные пока меняются только правкой файла и сохранением (HMR).
-Дальше в месяце: state и события — каталог станет интерактивным;
-формы, API, Router.
 </div>
 
 <div class="mt-4 text-sm opacity-70">
-Источники: react.dev/learn — «Rendering Lists», «Conditional Rendering». React 19.3.
+Источники: react.dev/learn — «Rendering Lists», «Conditional Rendering».
 </div>

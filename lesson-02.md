@@ -9,7 +9,7 @@ info: |
   интерфейс из компонентов и как передавать данные через props.
   Сквозной пример месяца: каталог студентов.
 
-  Материал сверен с документацией React 19.3 (react.dev).
+  Материал сверен с актуальной документацией React (react.dev).
 transition: slide-left
 layout: cover
 class: welcome-cover
@@ -26,7 +26,7 @@ layout: cover
 **Урок 2 месяца 4 · сквозной проект: каталог студентов**
 
 <div class="text-lg opacity-70 mt-4">
-Продолжаем приложение с урока 1 — React 19.3 · Vite 8
+Продолжаем приложение с урока 1 — React · Vite
 </div>
 
 ---
@@ -659,11 +659,6 @@ class: compact
 props      = объект с данными внутри компонента
 ```
 
-<div class="mt-4 p-4 rounded-xl" style="background:rgba(167,139,250,.14)">
-Впереди в этом месяце: списки и условия,
-state и события, формы, API, Router — всё на этом же каталоге студентов.
-</div>
-
 <div class="mt-4 text-sm opacity-70">
-Источники: react.dev/learn — «Your First Component», «Passing Props to a Component». React 19.3.
+Источники: react.dev/learn — «Your First Component», «Passing Props to a Component».
 </div>

@@ -9,7 +9,7 @@ info: |
   становится интерактивным: фильтр «Только онлайн», избранное с поднятием
   состояния в App и счётчик избранных. Сквозной пример месяца: каталог студентов.
 
-  Материал сверен с документацией React 19.3 (react.dev).
+  Материал сверен с актуальной документацией React (react.dev).
 transition: slide-left
 layout: cover
 class: welcome-cover
@@ -26,7 +26,7 @@ layout: cover
 **Урок 4 месяца 4 · сквозной проект: каталог студентов**
 
 <div class="text-lg opacity-70 mt-4">
-Продолжаем приложение с уроков 1–3 — React 19.3 · Vite 8
+Продолжаем приложение с уроков 1–3 — React · Vite
 </div>
 
 ---
@@ -232,7 +232,7 @@ count++
 // можно: новое значение через setter
 setCount(count + 1)
 
-// надёжнее, если новое зависит от старого
+// надёжнее: взять предыдущее значение
 setCount(prev => prev + 1)
 ```
 
@@ -245,7 +245,7 @@ setCount(prev => prev + 1)
 - `useState` вызываем только на верхнем уровне компонента: не внутри `if`, циклов и вложенных функций.
 - State не присваивают напрямую: `count = ...` или `count++` React не замечает. Только `setCount(...)`.
 - Начальное значение (`0`) используется один раз — при первом рендере; дальше React берёт сохранённое значение.
-- Если новое значение зависит от предыдущего, передай функцию: `setCount(prev => prev + 1)`. `prev` — предыдущее значение state.
+- Если новое значение зависит от предыдущего, передай функцию: `setCount(prev => prev + 1)`. `prev` — предыдущее значение state любого типа: число, boolean или массив.
 - Сеттер не меняет переменную мгновенно — он запускает рендер с новым значением.
 
 ---
@@ -287,7 +287,7 @@ import { useState } from 'react'
 const [showOnline, setShowOnline] = useState(false)
 
 function handleToggleOnline() {
-  setShowOnline(!showOnline)
+  setShowOnline(prev => !prev)
 }
 
 // в JSX — перед списком карточек
@@ -304,7 +304,7 @@ function handleToggleOnline() {
 
 - `import { useState } from 'react'` — хук берём из React; без импорта не заработает.
 - `showOnline` — `false` в начале: показываем всех студентов.
-- `handleToggleOnline` — обработчик клика; `setShowOnline(!showOnline)` переключает флаг.
+- `handleToggleOnline` — обработчик клика; `setShowOnline(prev => !prev)` переключает флаг.
 - Надпись на кнопке — тернарник из урока 3: при `true` — «Показать всех», при `false` — «Только онлайн».
 - Пока меняется только кнопка; список фильтруем на шаге 2.
 
@@ -406,7 +406,7 @@ import { useState } from 'react'
 const [isFavorite, setIsFavorite] = useState(false)
 
 function handleToggleFavorite() {
-  setIsFavorite(!isFavorite)
+  setIsFavorite(prev => !prev)
 }
 
 // в JSX — после подписи online
@@ -494,7 +494,7 @@ function toggleFavorite(id) {
 ### Разбираем `toggleFavorite`
 
 - `favorites` — массив `id` избранных, начальное значение `[]`. Счётчик `favorites.length` покажет `0`.
-- `prev` — предыдущее значение state; React передаёт его в стрелку. Так надёжнее, когда новое значение зависит от старого.
+- `prev` — предыдущее значение state (здесь — массив `id`); React передаёт его в стрелку. Так надёжнее, когда новое значение зависит от старого.
 - `prev.includes(id)` — уже в избранном? (`true` / `false`)
 - `prev.filter(favId => favId !== id)` — убрать этот `id` из массива.
 - `[...prev, id]` — добавить `id` в конец; spread массива создаёт новый массив.
@@ -633,7 +633,7 @@ function App() {
     : students
 
   function handleToggleOnline() {
-    setShowOnline(!showOnline)
+    setShowOnline(prev => !prev)
   }
 
   function toggleFavorite(id) {
@@ -785,7 +785,7 @@ class: compact
 ```tsx
 // state
 const [showOnline, setShowOnline] = useState(false)
-setShowOnline(!showOnline)
+setShowOnline(prev => !prev)
 
 // фильтр
 const visible = showOnline
@@ -805,5 +805,5 @@ setFavorites(prev =>
 </div>
 
 <div class="mt-4 text-sm opacity-70">
-Источники: react.dev/learn — «State: A Component's Memory», «Responding to Events», «Updating Arrays in State». React 19.3.
+Источники: react.dev/learn — «State: A Component's Memory», «Responding to Events», «Updating Arrays in State».
 </div>

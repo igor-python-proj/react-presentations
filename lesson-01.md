@@ -8,7 +8,7 @@ info: |
   Что такое React и JSX, чем React отличается от обычных страниц с JS,
   как запустить проект через Vite и что лежит в его папках.
 
-  Материал сверен с документацией React 19.3 (react.dev) и актуальным шаблоном Vite.
+  Материал сверен с актуальной документацией React (react.dev) и шаблоном Vite.
 transition: slide-left
 layout: cover
 class: welcome-cover
@@ -25,7 +25,7 @@ layout: cover
 **JSX, чем React отличается от обычных страниц с JS, и запуск через Vite**
 
 <div class="text-lg opacity-70 mt-4">
-Актуальная стабильная версия на момент подготовки: <strong>React 19.3</strong> · Vite 8
+Современный стек: <strong>React</strong> и <strong>Vite</strong>
 </div>
 
 ---
@@ -456,7 +456,7 @@ Vite + plugin-react превращают его в обычный JS
 
 <div class="p-4 rounded-xl" style="background:rgba(6,182,212,.12)">
 <b>Почему именно Vite?</b><br/>
-Документация React 19.3 рекомендует Vite для новых проектов.
+Документация React рекомендует Vite для новых проектов.
 </div>
 
 <div class="mt-4 p-4 rounded-xl" style="background:rgba(167,139,250,.14)">
@@ -672,6 +672,6 @@ cd my-app && npm install && npm run dev
 - Редактируешь не тот файл — страница «не реагирует».
 
 <div class="text-sm opacity-70 mt-6">
-Источники: react.dev/learn (React 19.3): Installation, Writing markup with JSX, JavaScript in JSX with curly braces · vite.dev<br/>
-Версии шаблона проверены на практике: React 19.3.1, Vite 8 (декабрь 2026)
+Источники: react.dev/learn — Installation, Writing markup with JSX, JavaScript in JSX with curly braces · vite.dev<br/>
+Пример проверен на актуальном шаблоне Vite
 </div>
